@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anmoa Cup - Traditional Taiwanese Tea Culture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #8B7355;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #8B7355;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f1ed 0%, #ede7e0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #2c2c2c;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 2rem;
+            border-left: 4px solid #8B7355;
+            padding-left: 1rem;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #8B7355;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #8B7355;
+        }
+
+        .cta-button:hover {
+            background: #fff;
+            color: #8B7355;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2c2c2c;
+        }
+
+        /* Story Section */
+        .story {
+            background: #fafaf8;
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .story-text p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .story-image {
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            background: #f9f7f4;
+            border-radius: 15px;
+            border-left: 4px solid #8B7355;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #8B7355;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Scenarios Section */
+        .scenarios {
+            background: #fafaf8;
+        }
+
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .scenario-card {
+            padding: 2.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .scenario-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #2c2c2c;
+        }
+
+        .scenario-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Details Section */
+        .details {
+            background: white;
+        }
+
+        .details-content {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .detail-item {
+            padding: 1.5rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #8B7355;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-value {
+            color: #555;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #8B7355 0%, #6b5344 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        .contact-item a {
+            color: #fff;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .story-content,
+            .details-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .features-grid,
+            .scenarios-grid,
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            section {
+                padding: 4rem 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">微瀾茶盞</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#story">Story</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#scenarios">Scenarios</a></li>
+                <li><a href="#details">Details</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Anmoa Cup</h1>
+                <p class="hero-tagline">"The warmth in your palm, silencing the noise of the world."</p>
+                <p class="hero-description">
+                    A traditional Taiwanese tea cup designed to bring the essence of tranquility right into the palm of your hand. Handcrafted by local artisans using natural Taiwanese clay, this cup features an ideal wall thickness that preserves the tea's temperature without overheating your hands.
+                </p>
+                <a href="#contact" class="cta-button">Collaborate With Us</a>
+            </div>
+            <div class="hero-image">
+                <img src="img/1.-Letters-main-photo.jpg" alt="Anmoa Cup">
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story" id="story">
+        <h2>The Story Behind the Cup</h2>
+        <div class="story-content">
+            <div class="story-text">
+                <p>
+                    In Taiwan's traditional tea culture (Gongfu Tea), a cup is never just a container; it is a medium of appreciation. The size of the cup is intentionally crafted to encourage enjoying the tea in three mindful sips—the first for the aroma, the second for the flavor, and the third for inner peace.
+                </p>
+                <p>
+                    The inner texture of the Anmoa Cup is left slightly porous to capture the brilliant clarity and hue of the tea liquor, echoing the serene and unpretentious spirit of the tea houses nestled in the misty Alishan mountains.
+                </p>
+                <p>
+                    Every cup tells a story of heritage, craftsmanship, and the timeless beauty of slowing down in a fast-paced world. It's more than a tea cup—it's a ritual, a meditation, a connection to centuries of tradition.
+                </p>
+            </div>
+            <div class="story-image">
+                <img src="img/38d7d77ca9b86a6b3dd830fd24743a54.jpg" alt="Tea Culture">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>Three Essential Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Perfect Thermal Balance</h3>
+                <p>The rim and wall thickness are engineered to trap the heat of the liquid inside while radiating a gentle, soothing warmth to your lips and palms.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Aroma-Enhancing Curve</h3>
+                <p>The subtly tapered rim acts as a natural chimney, capturing and directing the rich, floral aroma of the tea straight to your senses as you lift the cup.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Living Clay Texture</h3>
+                <p>Made with mineral-rich local clay that interacts with the tea oils over time, creating a unique, seasoned patina that grows glossier and more personal with every brew.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenarios Section -->
+    <section class="scenarios" id="scenarios">
+        <h2>How to Experience the Anmoa Cup</h2>
+        <div class="scenarios-grid">
+            <div class="scenario-card">
+                <h3>The Solitary Sip</h3>
+                <p>Sitting by the window on a rainy afternoon, cradling the warm cup while reading or drafting stories, enjoying a quiet moment of absolute solitude.</p>
+            </div>
+            <div class="scenario-card">
+                <h3>The Desktop Tea Break</h3>
+                <p>Placing this aesthetic cup right next to your laptop while designing or coding—serving as a refreshing visual anchor and a mindful pause from digital fatigue.</p>
+            </div>
+            <div class="scenario-card">
+                <h3>The Midnight Sharing</h3>
+                <p>Brewing warm Oolong tea in a matching pair late at night, triggering deep, meaningful conversations with someone close to you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Section -->
+    <section class="details" id="details">
+        <h2>Product Specifications</h2>
+        <div class="details-content">
+            <div class="detail-item">
+                <div class="detail-label">Material</div>
+                <div class="detail-value">100% Taiwan Natural Iron-Rich Clay (Hand-glazed & fired at 1230°C)</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Capacity</div>
+                <div class="detail-value">60 ml (The classic size ideal for traditional Gongfu tea rituals)</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Dimensions</div>
+                <div class="detail-value">Diameter 6.2 cm × Height 4.5 cm</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">Craftsmanship</div>
+                <div class="detail-value">Authentic handmade finish. Every single cup possesses a completely unique texture and gradient due to the artisanal firing process.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Let's Collaborate & Connect</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 3rem;">Interested in integrating these artisan cups into your design projects, or looking to collaborate on a cultural showcase?</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📧 Email</h3>
+                <p><a href="mailto:hello@anmoatea.tw">hello@anmoatea.tw</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Studio Line</h3>
+                <p><a href="tel:+886227712171">+886-2-2771-2171</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>📍 Location</h3>
+                <p>Dihua St, Datong District<br>Taipei City, Taiwan</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
